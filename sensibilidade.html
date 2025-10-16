@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Aurora — Conversor de Sensibilidade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-sensibilidade">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar" role="banner">
+    <a class="logo" href="index.html">AURORA</a>
+    <nav class="nav-links" role="navigation">
+      <a href="sensibilidade.html" class="active">Sensibilidade</a>
+      <a href="mira.html">Editor de Mira</a>
+    </nav>
+  </header>
+
+  <main class="site-main" data-reflow>
+    <section class="tool card glass" data-reveal>
+      <h1>Conversor de Sensibilidade</h1>
+      <p class="muted">Converta sua sensibilidade entre diversos jogos — escolha origem, insira valor e converta.</p>
+
+      <div class="calculator">
+        <div class="row">
+          <label>
+            Jogo de origem
+            <select id="gameFrom" aria-label="Jogo de origem"></select>
+          </label>
+
+          <label>
+            Sensibilidade (origem)
+            <input id="sensInput" type="number" step="0.001" min="0" placeholder="ex: 2.5" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Jogo destino
+            <select id="gameTo" aria-label="Jogo destino"></select>
+          </label>
+
+          <div class="actions">
+            <button id="calcBtn" class="btn btn-primary">Calcular</button>
+            <button id="swapBtn" class="btn btn-ghost" title="Trocar origem/destino">Trocar</button>
+          </div>
+        </div>
+
+        <div id="resultBox" class="result card glass" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Aurora — Plataforma Tática</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

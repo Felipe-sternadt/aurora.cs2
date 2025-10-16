@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Aurora — Editor de Mira</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-mira">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar" role="banner">
+    <a class="logo" href="index.html">AURORA</a>
+    <nav class="nav-links" role="navigation">
+      <a href="sensibilidade.html">Sensibilidade</a>
+      <a href="mira.html" class="active">Editor de Mira</a>
+    </nav>
+  </header>
+
+  <main class="site-main" data-reflow>
+    <section class="tool card glass" data-reveal>
+      <h1>Editor de Mira — Visual em tempo real</h1>
+      <p class="muted">Ajuste cor, espessura, comprimento, gap e ponto central. Gere código e copie com um clique.</p>
+
+      <div class="mira-grid">
+        <div class="preview card glass" id="previewCard" aria-hidden="false">
+          <div id="previewBox" class="preview-box">
+            <!-- crosshair elements are added by mira.js -->
+          </div>
+        </div>
+
+        <div class="controls card glass">
+          <label>Cor: <input id="corMira" type="color" value="#00ffae"></label>
+          <label>Espessura: <input id="espessura" type="range" min="1" max="12" value="2"></label>
+          <label>Comprimento: <input id="comprimento" type="range" min="6" max="80" value="18"></label>
+          <label>Gap: <input id="gap" type="range" min="0" max="40" value="6"></label>
+          <label><input id="dot" type="checkbox"> Ponto central</label>
+          <label><input id="outline" type="checkbox" checked> Contorno</label>
+
+          <label>Formato:
+            <select id="jogoMira">
+              <option value="cs2">CS2</option>
+              <option value="valorant">Valorant</option>
+              <option value="generic">Genérico</option>
+            </select>
+          </label>
+
+          <div class="controls-actions">
+            <button id="gerarBtn" class="btn btn-primary">Gerar Código</button>
+            <button id="copiarBtn" class="btn btn-ghost">Copiar</button>
+          </div>
+
+          <pre id="codigoOutput" class="code-output card"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Aurora — Plataforma Tática</footer>
+
+  <script src="mira.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
